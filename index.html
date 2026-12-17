@@ -153,7 +153,7 @@
   /* ROSTER — flip cards */
   .team-note{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px 20px;margin-bottom:22px;font-size:.95rem;color:#3f4f45}
   .roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
-  .player{height:252px;border-radius:16px;perspective:1200px;cursor:pointer;outline:none}
+  .player{height:280px;border-radius:16px;perspective:1200px;cursor:pointer;outline:none}
   .flip{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,.15,.2,1);transform-style:preserve-3d}
   .player:hover .flip,.player:focus-visible .flip,.player.flipped .flip{transform:rotateY(180deg)}
   .face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
@@ -168,10 +168,10 @@
   .cap-pill{background:var(--lime);color:var(--fairway-deep)}
   .champ-pill{background:linear-gradient(135deg,#f3c13a,#e0a200);color:#4a3600}
   .champ-banner{background:linear-gradient(135deg,#f3c13a,#e0a200);color:#4a3600;font-weight:800;border-radius:14px;padding:14px 20px;margin-bottom:22px;box-shadow:var(--shadow);font-size:1rem}
-  .back{transform:rotateY(180deg);background:linear-gradient(158deg,var(--fairway),var(--fairway-deep));color:#eafff2;justify-content:center;text-align:left;padding:18px 16px}
+  .back{transform:rotateY(180deg);background:linear-gradient(158deg,var(--fairway),var(--fairway-deep));color:#eafff2;justify-content:center;text-align:left;padding:16px 15px;overflow-y:auto}
   .back .back-name{font-weight:900;color:#fff;font-size:.98rem;line-height:1.15}
   .back .back-role{font-size:.63rem;text-transform:uppercase;letter-spacing:.08em;color:var(--lime);font-weight:800;margin:4px 0 10px}
-  .back .bio{font-size:.83rem;line-height:1.5;color:#eafff2;margin:0}
+  .back .bio{font-size:.8rem;line-height:1.42;color:#eafff2;margin:0}
 
   .cost-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
   .cost-table th{background:var(--fairway);color:#fff;text-align:left;padding:14px 18px;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
@@ -652,7 +652,7 @@
           <div class="face back">
             <div class="back-name">Dan Abbene</div>
             <div class="back-role">HCP 5.4</div>
-            <p class="bio">The sharpest index in the field and a 2026 champion with Team Platt-KP. Last year he was Mr. Consistency — five rounds, none worse than 87, opening with a 79 at ChampionsGate National. The man to beat in net play.</p>
+            <p class="bio">The true ace of the field and a 2026 Platt-KP champion. Owner of the most reliable stinger around and last year's Mr. Consistency — five straight rounds in the low 80s. He did christen the Saturday drive home by puking out the window, but he's still the man to beat in net play.</p>
           </div>
         </div>
       </div>
@@ -682,7 +682,7 @@
           <div class="face back">
             <div class="back-name">Mike Campisi</div>
             <div class="back-role">HCP 7.8</div>
-            <p class="bio">A 2026 champion with Team Platt-KP and owner of last year's low round of the trip — a one-over 73 at Grand Cypress' Cypress, the same course we play Saturday. One of the best ball-strikers in the group.</p>
+            <p class="bio">A 2026 Platt-KP champion and owner of last year's low round — a one-over 73 at Grand Cypress' Cypress, the course we play Saturday. A great ball-striker who plays better when heckled. His body broke down in Sunday singles last year — Szalay smoked him.</p>
           </div>
         </div>
       </div>
@@ -697,7 +697,7 @@
           <div class="face back">
             <div class="back-name">Michael McSloy</div>
             <div class="back-role">HCP 9.4 · 👑 Captain</div>
-            <p class="bio">Co-captain and a Lando Cup rookie making noise at a 9.4. He drafts his squad Thursday night and leads them into the fire.</p>
+            <p class="bio">Co-captain and winner of the July '26 midseason Lando exhibition — an absolute grinder who doesn't bomb it but makes a trusty 'slappy cut' work every single time. Coaches basketball off the course; drafts his squad Thursday night and leads them into the fire.</p>
           </div>
         </div>
       </div>
@@ -712,7 +712,7 @@
           <div class="face back">
             <div class="back-name">David Sommo</div>
             <div class="back-role">HCP 10.0</div>
-            <p class="bio">Making his Lando Cup debut right around a 10 — steady and reliable, exactly the partner you want when a match goes the distance.</p>
+            <p class="bio">A crafty lefty with Bubba Watson flair, making his Lando Cup debut around a 10. A weird showing at Westchester Hills aside, the handicap speaks for itself — exactly the partner you want when a match goes the distance.</p>
           </div>
         </div>
       </div>
@@ -727,7 +727,7 @@
           <div class="face back">
             <div class="back-name">Charles Campisi</div>
             <div class="back-role">HCP 12.4</div>
-            <p class="bio">One of two Campisis in the field, debuting at a 12.4 with a cool head under pressure. The bar's been set at 73 — now he's out to chase it.</p>
+            <p class="bio">One of two Campisis in the field, debuting at a 12.4 — call him Jordan Spieth's less-good golf doppelgänger. He hates fairways, yet somehow sweats out bogeys and pars from all over the lot.</p>
           </div>
         </div>
       </div>
@@ -742,7 +742,7 @@
           <div class="face back">
             <div class="back-name">Adam Melanson</div>
             <div class="back-role">HCP 13.3</div>
-            <p class="bio">Went the distance last year — all five rounds — and peaked with an 80 at Cypress. Booked this year's Sunday tee times at Celebration and lives for a back-nine rally.</p>
+            <p class="bio">Last year's low-net winner and the trip's co-commissioner — he handles all the tee-time bookings. Went the distance in Orlando, peaking with an 80 at Cypress, and lives for a back-nine rally.</p>
           </div>
         </div>
       </div>
@@ -772,7 +772,7 @@
           <div class="face back">
             <div class="back-name">Reggie Smith</div>
             <div class="back-role">HCP 15.1</div>
-            <p class="bio">A Lando Cup debutant at 15.1 who gets his strokes and knows how to use them — a proper match-play wildcard.</p>
+            <p class="bio">A Lando Cup debutant at 15.1 and newish to the game — but with some of the best hands in the business and a weakness for a silky 4-wood. Finished the year on a tear; don't be shocked if he's 2027's Patrick Quinn.</p>
           </div>
         </div>
       </div>
@@ -787,7 +787,7 @@
           <div class="face back">
             <div class="back-name">Steve Szalay</div>
             <div class="back-role">HCP 15.5</div>
-            <p class="bio">Back for more after running with the KP '06 crew in Orlando last year. Plays off 15.5 with a flair for the dramatic — and the occasional cart-path cigarette.</p>
+            <p class="bio">Back after running with the KP '06 crew last year. A morning-round dynamo who's genuinely dangerous at his 15.5 — and not above taking a work call mid-round. Some swear he plays his best golf on a Zoom. Also partial to a cart-path cigarette.</p>
           </div>
         </div>
       </div>
@@ -802,7 +802,7 @@
           <div class="face back">
             <div class="back-name">Matt O'Leary</div>
             <div class="back-role">HCP 17.1</div>
-            <p class="bio">A 2026 champion with Team Platt-KP who grinds out every round — played all five courses last year, best a 89 at the Links. Happy to take his pops and fight for points all weekend.</p>
+            <p class="bio">A 2026 champion with Team Platt-KP and a formulaic man on the course: the order is a double John Daly on the back nine of every morning round. First-team all-hands, first-team all-'BANG!!!!!!!', best last year an 89 at the Links.</p>
           </div>
         </div>
       </div>
@@ -817,7 +817,7 @@
           <div class="face back">
             <div class="back-name">Tim O'Connor</div>
             <div class="back-role">HCP 20.0</div>
-            <p class="bio">A Cup veteran back for another run after teeing it up last year. The field's highest index at 20.0 means maximum strokes and maximum net danger — and he's the trip's most reliable napper.</p>
+            <p class="bio">A Cup veteran back for another run. He finally ponied up for a GHIN — just hasn't logged a single score in it yet — so his 20.0 stands as the field's highest, meaning maximum strokes and maximum net danger. Enjoys a little THC and is the trip's most reliable napper.</p>
           </div>
         </div>
       </div>
@@ -1379,21 +1379,33 @@ load(); renderAll();
     var d=document.getElementById('flLive'); if(d) d.style.display='none';
   }
   function render(dt){
-    if(done) return; done=true;
-    var cols=dt.getNumberOfColumns(), rows=dt.getNumberOfRows();
-    var headers=[]; for(var c=0;c<cols;c++) headers.push(dt.getColumnLabel(c)||'');
+    if(done) return;
+    // Build a raw grid of trimmed strings (no header assumption — the sheet may have
+    // a spacer column, a blank top row, or its header on a lower row).
+    var R=dt.getNumberOfRows(), C=dt.getNumberOfColumns(), grid=[];
+    for(var r=0;r<R;r++){ var row=[]; for(var c=0;c<C;c++){ var v=dt.getValue(r,c); row.push(v==null?'':String(v).trim()); } grid.push(row); }
+    // Locate the header row + the "Name" column.
+    var hr=-1, nameCol=-1;
+    for(var r=0;r<grid.length && hr<0;r++){
+      for(var c=0;c<grid[r].length;c++){ if(grid[r][c].toLowerCase()==='name'){ hr=r; nameCol=c; break; } }
+    }
+    if(hr<0){ fallback(); return; }
+    done=true;
+    // Columns run from the Name column to the last labeled header column.
+    var headers=[], cols=[];
+    for(var c=nameCol;c<grid[hr].length;c++){ headers.push(grid[hr][c]); cols.push(c); }
+    while(headers.length && headers[headers.length-1]===''){ headers.pop(); cols.pop(); }
+    // Data rows below the header; keep only rows that have a name (skip blanks + the example).
     var body=[];
-    for(var r=0;r<rows;r++){
-      var nm=dt.getValue(r,0); nm=nm==null?'':String(nm).trim();
-      if(!nm) continue; if(/^\(example\)/i.test(nm)) continue;
-      var cells=[]; for(var c=0;c<cols;c++){ var v=dt.getValue(r,c); cells.push(v==null?'':String(v)); }
-      body.push(cells);
+    for(var r=hr+1;r<grid.length;r++){
+      var nm=grid[r][nameCol]; if(!nm || /^\(example\)/i.test(nm)) continue;
+      body.push(cols.map(function(c){ return grid[r][c]||''; }));
     }
     var html='<div class="flight-scroll"><table class="flight-table"><thead><tr>';
-    for(var c=0;c<cols;c++) html+='<th>'+esc(headers[c])+'</th>';
+    for(var c=0;c<headers.length;c++) html+='<th>'+esc(headers[c])+'</th>';
     html+='</tr></thead><tbody>';
     if(!body.length){
-      html+='<tr><td colspan="'+cols+'" class="flight-empty">No flights added yet — be the first! Tap \u201CAdd Your Flight.\u201D</td></tr>';
+      html+='<tr><td colspan="'+headers.length+'" class="flight-empty">No flights added yet — be the first! Tap \u201CAdd Your Flight.\u201D</td></tr>';
     } else {
       for(var i=0;i<body.length;i++){
         html+='<tr>';
@@ -1418,7 +1430,7 @@ load(); renderAll();
   function run(){
     if(!(window.google && google.visualization && google.visualization.Query)){ fallback(); return; }
     try{
-      var q=new google.visualization.Query('https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?gid=0&headers=1&range=A1:G60');
+      var q=new google.visualization.Query('https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?gid=0&headers=0&range=A1:Z120');
       q.send(function(resp){
         if(!resp || resp.isError() || !resp.getDataTable){ fallback(); return; }
         try{ render(resp.getDataTable()); }catch(e){ fallback(); }
