@@ -153,7 +153,7 @@
   /* ROSTER — flip cards */
   .team-note{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px 20px;margin-bottom:22px;font-size:.95rem;color:#3f4f45}
   .roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
-  .player{height:280px;border-radius:16px;perspective:1200px;cursor:pointer;outline:none}
+  .player{height:298px;border-radius:16px;perspective:1200px;cursor:pointer;outline:none}
   .flip{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,.15,.2,1);transform-style:preserve-3d}
   .player:hover .flip,.player:focus-visible .flip,.player.flipped .flip{transform:rotateY(180deg)}
   .face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
@@ -339,6 +339,44 @@
   .flight-embed iframe{width:100%;height:420px;border:0;display:block;background:#fff}
   .flight-foot{margin-top:11px;font-size:.82rem;opacity:.72}
   @media(max-width:640px){.flight-table{font-size:.86rem}.flight-table thead th,.flight-table tbody td{padding:10px 12px}}
+  /* draft */
+  #draft{--draft-red:#c23b3b;--draft-blue:#2f6fd0}
+  .draft-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+  .draft-controls .lbl{font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#8a8577}
+  .draft-controls .seg{display:inline-flex;border:2px solid #e2ddcd;border-radius:999px;overflow:hidden}
+  .draft-controls .seg button{border:none;background:#fff;padding:8px 14px;font-weight:800;cursor:pointer;font-size:.8rem;color:#6b6655}
+  .draft-controls .seg button.on.a{background:var(--draft-red);color:#fff}
+  .draft-controls .seg button.on.b{background:var(--draft-blue);color:#fff}
+  .dbtn{border:none;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;font-size:.8rem;background:var(--fairway);color:#fff}
+  .dbtn.ghost{background:#efe9da;color:#4a5a4e}
+  .dbtn:disabled{opacity:.4;cursor:not-allowed}
+  .draftbar{border-radius:14px;padding:13px 18px;margin-bottom:18px;color:#fff;font-weight:800;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:var(--shadow)}
+  .draftbar.a{background:linear-gradient(135deg,var(--draft-red),#8f2a2a)}
+  .draftbar.b{background:linear-gradient(135deg,var(--draft-blue),#1f4f9c)}
+  .draftbar.done{background:linear-gradient(135deg,var(--fairway),var(--fairway-deep))}
+  .draftbar .pick-no{background:rgba(255,255,255,.22);padding:3px 11px;border-radius:999px;font-size:.74rem;white-space:nowrap}
+  .draft-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+  .draft-team{background:var(--card);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+  .draft-team .dt-head{padding:12px 16px;color:#fff;font-weight:900;display:flex;justify-content:space-between;align-items:center}
+  .draft-team.a .dt-head{background:var(--draft-red)}
+  .draft-team.b .dt-head{background:var(--draft-blue)}
+  .draft-team .dt-head .ct{font-size:.8rem;opacity:.95}
+  .draft-team ul{list-style:none;margin:0;padding:8px}
+  .draft-team li{display:flex;align-items:center;gap:10px;padding:8px}
+  .draft-team li+li{border-top:1px solid #f0ead9}
+  .dav{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--fairway),var(--lime-bright));color:#fff;font-weight:800;font-size:.72rem}
+  .draft-team li .nm{font-weight:800;font-size:.9rem;color:var(--fairway-deep)}
+  .draft-team li .hc{margin-left:auto;font-size:.72rem;color:#8a8577;font-weight:700}
+  .draft-team li .cbadge{margin-left:auto;font-size:.56rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;background:var(--lime);color:var(--fairway-deep);padding:2px 8px;border-radius:999px}
+  .draft-team li .pn{font-size:.68rem;color:#c0baa9;font-weight:800;width:16px;text-align:center}
+  .draft-team li.draft-empty{justify-content:center;color:#c0baa9;font-weight:700;font-size:.82rem}
+  .draft-pool h3{margin:0 0 10px;color:var(--fairway-deep)}
+  .pool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:10px}
+  .pool-card{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid #ece6d6;border-radius:12px;padding:9px 11px;cursor:pointer;transition:.12s;text-align:left;width:100%;font:inherit}
+  .pool-card:hover{border-color:var(--lime-bright);transform:translateY(-2px);box-shadow:var(--shadow)}
+  .pool-card .nm{font-weight:800;font-size:.88rem;color:var(--fairway-deep)}
+  .pool-card .hc{font-size:.68rem;color:var(--sun);font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+  @media(max-width:620px){.draft-cols{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -358,6 +396,7 @@
       <a href="#roster">Roster</a>
       <a href="#costs">Costs</a>
       <a href="#history">History</a>
+      <a href="#draft">Draft</a>
       <a href="#cup">Live Scoring</a>
     </div>
   </div>
@@ -667,7 +706,7 @@
           <div class="face back">
             <div class="back-name">Mike Pearse</div>
             <div class="back-role">HCP 6.8</div>
-            <p class="bio">Your host and Lando Cup commissioner. Steady all week in Orlando last year and saved his best for Cypress — a crisp 75. Built the trip, the bracket, and this very site.</p>
+            <p class="bio">Your host and commissioner — he built the trip, the bracket, and this site. At his best he's been likened to Jake Knapp; at his worst his ball dyes its hair blue and goes further left than Mamdani. A Zyn man who shot 75 at Cypress last year, with a budding rivalry against Matt, aka Chewy.</p>
           </div>
         </div>
       </div>
@@ -922,17 +961,29 @@
         <tr><td style="font-weight:800">Mike Pearse</td><td>82</td><td>85</td><td>84</td><td><strong>75</strong></td><td>86</td><td style="font-weight:800;color:var(--fairway)">82.4</td></tr>
         <tr><td style="font-weight:800">Mike Campisi</td><td>92</td><td>82</td><td>79</td><td><strong>73</strong></td><td>97</td><td style="font-weight:800;color:var(--fairway)">84.6</td></tr>
         <tr><td style="font-weight:800">Adam Melanson</td><td>94</td><td>91</td><td>86</td><td><strong>80</strong></td><td>88</td><td style="font-weight:800;color:var(--fairway)">87.8</td></tr>
+        <tr><td style="font-weight:800">Steve Szalay</td><td>96</td><td>93</td><td>88</td><td><strong>87</strong></td><td>96</td><td style="font-weight:800;color:var(--fairway)">92.0</td></tr>
+        <tr><td style="font-weight:800">Patrick Quinn</td><td>95</td><td><strong>91</strong></td><td>94</td><td>93</td><td>94</td><td style="font-weight:800;color:var(--fairway)">93.4</td></tr>
+        <tr><td style="font-weight:800">Tim O'Connor</td><td>93</td><td><strong>90</strong></td><td>93</td><td><strong>90</strong></td><td>104</td><td style="font-weight:800;color:var(--fairway)">94.0</td></tr>
         <tr><td style="font-weight:800">Matt O'Leary</td><td>90</td><td>90</td><td><strong>89</strong></td><td>95</td><td>108</td><td style="font-weight:800;color:var(--fairway)">94.4</td></tr>
         </tbody>
     </table>
-    <p class="cost-note" style="margin-top:14px"><strong>Tim O'Connor, Steve Szalay &amp; Patrick Quinn</strong> also teed it up last year — their full cards weren't in the data pull. Two of this year's tracks — the Grand Cypress <strong>Links</strong> &amp; <strong>Cypress</strong> — are rematches from 2026.</p>
+    <p class="cost-note" style="margin-top:14px">All eight returning competitors' gross cards from 2026 are shown. Two of this year's tracks — the Grand Cypress <strong>Links</strong> &amp; <strong>Cypress</strong> — are rematches from last year.</p>
+  </div>
+</section>
+
+<!-- DRAFT -->
+<section id="draft">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">09</span><h2>The Draft</h2></div>
+    <p class="sec-intro">Captains <strong>Michael McSloy</strong> and <strong>Patrick Quinn</strong> alternate picks until the full field is drafted. Every pick writes straight to <strong>Teams &amp; Setup</strong> in Live Scoring, so the Cup, stats and matchups update live. Picks save in your browser — use <em>Export</em> in Live Scoring to share the board.</p>
+    <div id="draftBoard"></div>
   </div>
 </section>
 
 <!-- LIVE SCORING & CUP -->
 <section id="cup">
   <div class="wrap">
-    <div class="sec-head"><span class="num">09</span><h2>Live Scoring &amp; Cup</h2></div>
+    <div class="sec-head"><span class="num">10</span><h2>Live Scoring &amp; Cup</h2></div>
     <p class="sec-intro">Enter gross scores hole-by-hole and the app computes every net match automatically — best ball, shamble, and singles — updating the Cup live. Player &amp; team stats and the prize leaderboards update as you go. <span class="edit-note">✎ Scores auto-save in this browser. Use Export to back up or move to another device.</span></p>
 
     <div class="app">
@@ -1106,7 +1157,7 @@ function matchPoints(m){
 function tally(){ var a=0,b=0,dec=0; state.matches.forEach(function(m){ var p=matchPoints(m); a+=p.a; b+=p.b; if(p.decided)dec++; }); return {a:a,b:b,remaining:18-dec}; }
 
 /* =====================  RENDER  ===================== */
-function renderAll(){ renderCup(); renderScores(); renderStats(); renderSetup(); }
+function renderAll(){ renderCup(); renderScores(); renderStats(); renderSetup(); renderDraft(); }
 
 function teamPlayers(t){ return state.players.filter(function(p){return p.team===t;}); }
 
@@ -1171,7 +1222,7 @@ function pickers(m, mi, side){
   }
   return out;
 }
-function setTeamName(t,v){ (t==='A'?state.teamA:state.teamB).name=v; save(); renderCup(); renderStats(); renderSetup(); }
+function setTeamName(t,v){ (t==='A'?state.teamA:state.teamB).name=v; save(); renderCup(); renderStats(); renderSetup(); renderDraft(); }
 function setSidePlayer(mi,side,k,val){ var m=state.matches[mi]; var arr=m[side].slice(); arr[k]=val; arr=arr.filter(function(x){return x;}); m[side]=arr; save(); renderCup(); renderStats(); }
 function setOverride(mi,val){ state.matches[mi].override=val; save(); renderCup(); renderStats(); }
 
@@ -1325,7 +1376,7 @@ function renderSetup(){
   document.getElementById('tab-setup').innerHTML=h;
 }
 function setIndex(pid,v){ var n=parseFloat(v); playerById(pid).index=isNaN(n)?0:n; save(); renderSetup(); renderScores(); renderCup(); renderStats(); }
-function setTeam(pid,t){ playerById(pid).team=t; save(); renderSetup(); renderCup(); renderStats(); }
+function setTeam(pid,t){ playerById(pid).team=t; save(); renderSetup(); renderCup(); renderStats(); renderDraft(); }
 function setCard(key,f,v){ var n=parseFloat(v); state.cards[key][f]=isNaN(n)?'':n; save(); renderSetup(); renderScores(); renderCup(); renderStats(); }
 function setCardArr(key,f,i,v){ var n=parseInt(v,10); state.cards[key][f][i]=isNaN(n)?0:n; save(); renderSetup(); renderScores(); renderCup(); renderStats(); }
 
@@ -1349,6 +1400,56 @@ function importData(ev){
   rd.readAsText(f); ev.target.value='';
 }
 function resetAllConfirm(){ if(confirm('Reset ALL scores, teams, matchups and results? This cannot be undone.')){ state=freshState(); save(); renderAll(); } }
+
+/* ---- Draft ---- */
+var DRAFT_CAPTAINS={A:'Michael McSloy',B:'Patrick Quinn'};
+var _headMap=null;
+function headMap(){ if(_headMap) return _headMap; _headMap={}; var els=document.querySelectorAll('#roster .player'); Array.prototype.forEach.call(els,function(c){ var n=c.querySelector('.name'), img=c.querySelector('.avatar img'); if(n&&img) _headMap[n.textContent.trim()]=img.getAttribute('src'); }); return _headMap; }
+function dInitials(nm){ return nm.split(/\s+/).map(function(w){return w[0]||'';}).join('').slice(0,2).toUpperCase(); }
+function avatarHtml(nm){ var src=headMap()[nm]; return src?'<img class="dav" src="'+src+'" alt="">':'<span class="dav">'+esc(dInitials(nm))+'</span>'; }
+function capId(t){ var nm=DRAFT_CAPTAINS[t]; var p=state.players.filter(function(x){return x.name===nm;})[0]; return p?p.id:null; }
+function other(t){ return t==='A'?'B':'A'; }
+function ensureDraft(){ if(!state.draft) state.draft={firstPick:'A',picks:[]}; ['A','B'].forEach(function(t){ var id=capId(t); if(id){ var p=playerById(id); if(p.team==null) p.team=t; } }); }
+function draftTurn(){ var n=state.draft.picks.length; return (n%2===0)?state.draft.firstPick:other(state.draft.firstPick); }
+function draftRemaining(){ return state.players.filter(function(p){return p.team==null;}).length; }
+function draftPick(pid){ ensureDraft(); if(draftRemaining()===0) return; var p=playerById(pid); if(!p||p.team!=null) return; p.team=draftTurn(); state.draft.picks.push(pid); save(); renderAll(); }
+function draftUndo(){ ensureDraft(); var pid=state.draft.picks.pop(); if(pid){ var p=playerById(pid); if(p)p.team=null; } save(); renderAll(); }
+function draftReset(){ if(!confirm('Clear the draft? All drafted players are unassigned (captains stay).')) return; ensureDraft(); state.draft.picks.forEach(function(pid){ var p=playerById(pid); if(p)p.team=null; }); state.draft.picks=[]; save(); renderAll(); }
+function setDraftFirst(t){ ensureDraft(); if(state.draft.firstPick===t) return; if(state.draft.picks.length){ if(!confirm('Change who picks first? This resets the current draft.')) return; state.draft.picks.forEach(function(pid){ var p=playerById(pid); if(p)p.team=null; }); state.draft.picks=[]; } state.draft.firstPick=t; save(); renderAll(); }
+function teamNameOf(t){ return esc((t==='A'?state.teamA:state.teamB).name || (t==='A'?'Team Red':'Team Blue')); }
+function teamCol(t){
+  var cid=capId(t);
+  var picks=state.draft.picks.map(playerById).filter(function(p){return p&&p.team===t;});
+  var count=state.players.filter(function(p){return p.team===t;}).length;
+  var h='<div class="draft-team '+t.toLowerCase()+'"><div class="dt-head"><span>'+teamNameOf(t)+'</span><span class="ct">'+count+'/6</span></div><ul>';
+  if(cid){ var cp=playerById(cid); h+='<li>'+avatarHtml(cp.name)+'<span class="nm">'+esc(cp.name)+'</span><span class="cbadge">Captain</span></li>'; }
+  picks.forEach(function(p,i){ h+='<li><span class="pn">'+(i+1)+'</span>'+avatarHtml(p.name)+'<span class="nm">'+esc(p.name)+'</span><span class="hc">HCP '+p.index+'</span></li>'; });
+  if(!picks.length){ h+='<li class="draft-empty">No picks yet</li>'; }
+  h+='</ul></div>'; return h;
+}
+function renderDraft(){
+  var host=document.getElementById('draftBoard'); if(!host) return; ensureDraft();
+  var rem=draftRemaining(), turn=draftTurn(), total=state.players.length-2, made=total-rem, fp=state.draft.firstPick;
+  var h='<div class="draft-controls"><span class="lbl">First pick</span><span class="seg">'+
+    '<button class="a '+(fp==='A'?'on':'')+'" onclick="setDraftFirst(\'A\')">'+teamNameOf('A')+'</button>'+
+    '<button class="b '+(fp==='B'?'on':'')+'" onclick="setDraftFirst(\'B\')">'+teamNameOf('B')+'</button></span>'+
+    '<button class="dbtn ghost" onclick="draftUndo()" '+(state.draft.picks.length?'':'disabled')+'>&#8617; Undo pick</button>'+
+    '<button class="dbtn ghost" onclick="draftReset()">Reset draft</button></div>';
+  if(rem>0){ h+='<div class="draftbar '+turn.toLowerCase()+'"><span class="pick-no">Pick '+(made+1)+' of '+total+'</span><span>On the clock: <strong>'+esc(DRAFT_CAPTAINS[turn])+'</strong> &middot; '+teamNameOf(turn)+'</span></div>'; }
+  else{ h+='<div class="draftbar done"><span class="pick-no">&#10003;</span><span>Draft complete — teams are set and live in Live Scoring below.</span></div>'; }
+  h+='<div class="draft-cols">'+teamCol('A')+teamCol('B')+'</div>';
+  h+='<div class="draft-pool"><h3>Available ('+rem+')</h3>';
+  if(rem===0){ h+='<div class="draft-empty" style="padding:16px;text-align:center;color:#c0baa9;font-weight:700">Everyone has been drafted. \uD83C\uDFCC\uFE0F</div>'; }
+  else{
+    h+='<div class="pool-grid">';
+    state.players.filter(function(p){return p.team==null;}).sort(function(a,b){return (+a.index)-(+b.index);}).forEach(function(p){
+      h+='<button class="pool-card" onclick="draftPick(\''+p.id+'\')">'+avatarHtml(p.name)+'<span><span class="nm">'+esc(p.name)+'</span><br><span class="hc">HCP '+p.index+'</span></span></button>';
+    });
+    h+='</div>';
+  }
+  h+='</div>';
+  host.innerHTML=h;
+}
 
 /* ----- boot ----- */
 load(); renderAll();
